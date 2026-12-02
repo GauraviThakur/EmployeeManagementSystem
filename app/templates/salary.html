@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Analytics</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Employee Salary Analytics</h1>
+
+    <h2>Highest-Paid Employee</h2>
+
+    {% if highest_paid_employee %}
+        <p>Name: {{ highest_paid_employee.full_name }}</p>
+        <p>Employee Code: {{ highest_paid_employee.employee_code }}</p>
+        <p>Designation: {{ highest_paid_employee.designation }}</p>
+        <p>Salary: ₹{{ highest_paid_employee.salary }}</p>
+    {% else %}
+        <p>No employee records found.</p>
+    {% endif %}
+
+    <h2>Average Salary</h2>
+    <p>₹{{ average_salary }}</p>
+
+    <a href="/">Back to Home</a>
+</body>
+</html>

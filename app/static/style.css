@@ -1,0 +1,34 @@
+
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    background-color: #f4f6f8;
+    color: #333333;
+}
+
+/* Main headings */
+h1 {
+    color: #1f3c5b;
+}
+
+/* Section headings */
+h2 {
+    margin-top: 30px;
+    color: #2c587a;
+}
+
+/* Paragraph spacing */
+p {
+    line-height: 1.6;
+}
+
+/* Navigation links */
+a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
