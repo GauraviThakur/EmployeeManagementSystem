@@ -1,0 +1,16 @@
+
+# Virtual environment
+.venv/
+
+# Environment variables and secrets
+.env
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Sphinx documentation build output
+docs/build/
+
+# IDE settings
+.vscode/
