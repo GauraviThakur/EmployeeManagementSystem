@@ -1,0 +1,8 @@
+
+fastapi
+uvicorn
+psycopg[binary]
+jinja2
+python-dotenv
+Sphinx
+sphinx-rtd-theme
