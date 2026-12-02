@@ -19,10 +19,7 @@ def get_highest_paid_employee() -> Employee | None:
     Raises:
         psycopg.Error: If a database operation fails.
     """
-    connection_generator = get_database_connection()
-    connection = next(connection_generator)
-
-    try:
+    with get_database_connection() as connection:
         row: dict[str, Any] | None = connection.execute(
             """
             SELECT
@@ -40,9 +37,6 @@ def get_highest_paid_employee() -> Employee | None:
             """
         ).fetchone()
 
-    finally:
-        connection_generator.close()
-
     if row is None:
         return None
 
@@ -59,19 +53,13 @@ def get_average_salary() -> Decimal:
     Raises:
         psycopg.Error: If a database operation fails.
     """
-    connection_generator = get_database_connection()
-    connection = next(connection_generator)
-
-    try:
+    with get_database_connection() as connection:
         row: dict[str, Any] = connection.execute(
             """
             SELECT AVG(salary) AS average_salary
             FROM employees
             """
         ).fetchone()
-
-    finally:
-        connection_generator.close()
 
     average_salary = row["average_salary"]
 

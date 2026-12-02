@@ -1,7 +1,8 @@
 
 """Database connection management for the Employee Management System."""
 
-from collections.abc import Generator
+from collections.abc import Iterator
+from contextlib import contextmanager
 from typing import Any
 
 import psycopg
@@ -10,10 +11,11 @@ from psycopg.rows import dict_row
 from app.core.config import settings
 
 
-def get_database_connection() -> Generator[
-    psycopg.Connection[dict[str, Any]], None, None
+@contextmanager
+def get_database_connection() -> Iterator[
+    psycopg.Connection[dict[str, Any]]
 ]:
-    """Provide a PostgreSQL database connection.
+    """Provide a managed PostgreSQL database connection.
 
     Yields:
         An active PostgreSQL connection that returns rows as dictionaries.
@@ -21,6 +23,7 @@ def get_database_connection() -> Generator[
     Raises:
         psycopg.OperationalError: If a connection to PostgreSQL cannot
             be established.
+        psycopg.Error: If a database operation fails.
     """
     with psycopg.connect(
         host=settings.database_host,
